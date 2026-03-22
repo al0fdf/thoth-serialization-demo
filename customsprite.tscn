@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://dyuwno6x71gjy"]
+
+[ext_resource type="Texture2D" uid="uid://deint3ctmvvqb" path="res://icon.svg" id="1_mljeo"]
+[ext_resource type="Script" uid="uid://nmgti4nnwjet" path="res://addons/thoth/thoth_serializable.gd" id="2_aq3vy"]
+[ext_resource type="Script" uid="uid://kf78i1pet07w" path="res://customsprite.gd" id="2_g71i1"]
+
+[node name="CustomSprite" type="Sprite2D"]
+texture = ExtResource("1_mljeo")
+script = ExtResource("2_g71i1")
+
+[node name="Serializable" type="Node" parent="."]
+script = ExtResource("2_aq3vy")
+variables = Array[String](["texture"])
+metadata/_custom_type_script = "uid://nmgti4nnwjet"

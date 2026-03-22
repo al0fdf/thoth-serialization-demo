@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cdmbtxmbn1ma8"]
+
+[ext_resource type="Script" uid="uid://nmgti4nnwjet" path="res://addons/thoth/thoth_serializable.gd" id="1_fkd14"]
+[ext_resource type="Script" uid="uid://bpg8axpdk4chl" path="res://thoth_test.gd" id="1_yparx"]
+[ext_resource type="Script" uid="uid://b146xa42md0k3" path="res://addons/thoth/thoth_gamestate.gd" id="2_44lgr"]
+[ext_resource type="PackedScene" uid="uid://dyuwno6x71gjy" path="res://customsprite.tscn" id="4_yparx"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_yparx")
+
+[node name="Savestate" type="Node" parent="."]
+script = ExtResource("2_44lgr")
+save_filename = "test.sav"
+metadata/_custom_type_script = "uid://b146xa42md0k3"
+
+[node name="Serializable" type="Node" parent="."]
+script = ExtResource("1_fkd14")
+metadata/_custom_type_script = "uid://nmgti4nnwjet"
+
+[node name="ChildContainer" type="Node2D" parent="."]
+
+[node name="Serializable" type="Node" parent="ChildContainer"]
+script = ExtResource("1_fkd14")
+metadata/_custom_type_script = "uid://nmgti4nnwjet"
+
+[node name="FirstSprite" parent="ChildContainer" instance=ExtResource("4_yparx")]
+position = Vector2(500, 128)
+
+[node name="SecondSprite" parent="ChildContainer" instance=ExtResource("4_yparx")]
+position = Vector2(128, 128)
